@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Your Profile</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            color: black;
+        }
+
+        .navbar {
+            background: rgba(0, 0, 0, 0.85);
+            padding: 30px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar h1 {
+            color: white;
+            font-size: 28px;
+            margin: 0;
+        }
+
+        .navbar-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            padding: 10px 16px;
+            transition: background 0.3s;
+        }
+
+        .navbar a:hover {
+            background-color: #ddd;
+            color: black;
+            border-radius: 5px;
+        }
+
+        .profile-box {
+            max-width: 600px;
+            margin: 80px auto;
+            border: 1px solid #ccc;
+            padding: 30px;
+            border-radius: 12px;
+            background-color: white;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            font-size: 28px;
+            margin-bottom: 25px;
+        }
+
+        p {
+            margin: 12px 0;
+            font-size: 20px;
+        }
+
+        p strong {
+            color: #007bff;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <div class="navbar">
+        <h1>Mitigating Insider Threat: A Neural Network Approach for Enhanced Security</h1>
+        <div class="navbar-links">
+            <a href="{{ url_for('register') }}">Home</a>
+            <a href="{{ url_for('user_details') }}">Your Profile</a>
+            <a href="{{ url_for('predict') }}">Prediction</a>
+            <a href="{{ url_for('analysis') }}">Analysis</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </div>
+
+    <!-- Profile Box -->
+    <div class="profile-box">
+        <h2>👤 Your Profile</h2>
+        <p><strong>Username:</strong> {{ user.username }}</p>
+        <p><strong>Email:</strong> {{ user.mailid }}</p>
+        <p><strong>Mobile:</strong> {{ user.mobile }}</p>
+        <p><strong>Location:</strong> {{ user.location }}</p>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,23 @@
+import numpy as np
+import pandas as pd
+from sklearn.preprocessing import StandardScaler
+from tensorflow.keras.models import load_model
+
+df = pd.read_csv('simulated_cert_dataset.csv')
+X = df.drop("insider", axis=1)
+
+scaler = StandardScaler()
+X_scaled = scaler.fit_transform(X)
+
+
+user_input = np.array([
+    [0.5, -1.2, 3.1, 2.2, 0.0, 1.1, -0.8, 0.6, -1.5, 0.4]
+])
+
+user_input_scaled = scaler.transform(user_input)
+user_input_scaled = np.expand_dims(user_input_scaled, axis=-1)
+model = load_model("best_insider_model.h5")
+prediction = model.predict(user_input_scaled).round()
+
+label = int(prediction[0][0])
+print("Prediction:", "Malicious Insider" if label == 1 else "Benign User")

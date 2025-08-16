@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f4f4f4; /* Light background */
+            color: black; /* Black font color for body */
+        }
+
+        .navbar {
+            background: rgba(0, 0, 0, 0.85);
+            padding: 30px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar h1 {
+            color: white;
+            font-size: 28px;
+            margin: 0;
+        }
+
+        .navbar-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            padding: 10px 16px;
+            transition: background 0.3s;
+        }
+
+        .navbar a:hover {
+            background: #ddd;
+            color: black;
+            border-radius: 5px;
+        }
+
+        .container {
+            padding: 40px;
+            text-align: center;
+        }
+
+        .container h2 {
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .container p {
+            font-size: 20px;
+        }
+
+        .datetime {
+            text-align: center;
+            font-size: 22px;
+            margin-top: 30px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <h1>Mitigating Insider Threat: A Neural Network Approach for Enhanced Security</h1>
+        <div class="navbar-links">
+            <a href="{{ url_for('register') }}">Home</a>
+            <a href="{{ url_for('user_details') }}">User Details</a>
+            <a href="{{ url_for('predict') }}">Prediction</a>
+            <a href="{{ url_for('analysis') }}">Analysis</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2>Hello, {{ username }}!</h2>
+        <p>Use the navigation bar to access different sections.</p>
+    </div>
+
+    <div class="datetime">
+        <script>
+            const now = new Date();
+            document.write("📅 Today's Date: " + now.toDateString() + " | 🕒 Time: " + now.toLocaleTimeString());
+        </script>
+    </div>
+
+</body>
+</html>

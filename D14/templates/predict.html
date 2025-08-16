@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction - Enter Details</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #eee1e1;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+            color: rgb(255, 255, 255);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .navbar {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 30px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar h1 {
+            color: white;
+            font-size: 28px;
+            margin: 0;
+        }
+
+        .navbar-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            padding: 10px 16px;
+            transition: background 0.3s;
+        }
+
+        .navbar a:hover {
+            background-color: #ddd;
+            color: black;
+            border-radius: 5px;
+        }
+
+        .main-wrapper {
+            display: flex;
+            flex: 1;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .form-container {
+            padding: 40px;
+            background-color: rgba(0, 0, 0, 0.6);
+            margin: 20px;
+            border-radius: 12px;
+            box-shadow: 0 0 12px rgba(255, 255, 255, 0.3);
+            width: 60%;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #fff;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .form-group {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        label {
+            flex: 1;
+            font-size: 20px;
+            margin-right: 15px;
+            text-align: right;
+            color: #fff;
+        }
+
+        input[type="number"], select {
+            flex: 2;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 16px;
+            border: none;
+            width: 100%;
+        }
+
+        button[type="submit"] {
+            padding: 12px 20px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 20px;
+            align-self: center;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <h1>Prediction System</h1>
+        <div class="navbar-links">
+            <a href="{{ url_for('register') }}">Home</a>
+            <a href="{{ url_for('user_details') }}">User Details</a>
+            <a href="{{ url_for('predict') }}">Prediction</a>
+            <a href="{{ url_for('analysis') }}">Analysis</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </div>
+
+    <div class="main-wrapper">
+        <div class="form-container">
+            <h2>Enter User Behavior Details</h2>
+            <form method="POST" id="predictionForm">
+                <div class="form-group">
+                    <b><label for="user_id">User ID</label></b>
+                    <input type="number" name="user_id" required>
+                </div>
+
+                <div class="form-group">
+                   <b><label for="logon_count">Logon Count</label></b> 
+                    <input type="number" name="logon_count" required>
+                </div>
+
+                <div class="form-group">
+                    <b><label for="file_access_count">File Access Count</label></b>
+                    <input type="number" name="file_access_count" required>
+                </div>
+
+                <div class="form-group">
+                    <b><label for="email_sent">Email Sent Count</label></b>
+                    <input type="number" name="email_sent" required>
+                </div>
+
+                <div class="form-group">
+                    <b><label for="usb_usage">USB Usage (times)</label></b>
+                    <input type="number" name="usb_usage" required>
+                </div>
+
+                <div class="form-group">
+                    <b><label for="websites_visited">Websites Visited</label></b>
+                    <input type="number" name="websites_visited" required>
+                </div>
+
+                <div class="form-group">
+                    <b><label for="time_of_day">Time of Day (e.g., 14.5 for 2:30 PM)</label></b>
+                    <input type="number" name="time_of_day" step="any" min="0" max="24" required>
+                </div>                
+
+                <div class="form-group">
+                    <b><label for="is_weekend">Is Weekend?</label></b>
+                    <select name="is_weekend" required>
+                        <option value="">Select</option>
+                        <option value="0">No</option>
+                        <option value="1">Yes</option>
+                    </select>
+                </div>
+
+                <button type="submit">Predict</button>
+            </form>
+            {% if prediction_result %}
+            <div class="result">
+                <p><strong>Predicted probability of insider threat:</strong> {{ probability }}</p>
+                <p><strong>Classified as:</strong> {{ prediction_result }}</p>
+            </div>
+        {% endif %}
+        </div>
+
+       
+    </div>
+
+</body>
+</html>
